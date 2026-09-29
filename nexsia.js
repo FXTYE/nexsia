@@ -201,8 +201,33 @@ function initMegaMenu() {
         item.classList.remove("open");
         var trig = item.querySelector(".nav-trig");
         if (trig) trig.setAttribute("aria-expanded", "false");
+        var mega = item.querySelector(".mega");
+        if (mega) { mega.style.left = ""; mega.style.transform = ""; }
       }
     });
+  }
+
+  // Keeps an open mega-menu fully on-screen: measures where CSS placed it,
+  // then nudges it left/right with an explicit pixel `left` so it never
+  // spills past the viewport edge, regardless of where its trigger sits
+  // or how wide the panel is. Only applies to the desktop/tablet layout,
+  // where .mega is position:absolute — the mobile accordion is static.
+  function positionMega(item) {
+    var mega = item.querySelector(".mega");
+    if (!mega) return;
+    mega.style.left = "";
+    mega.style.transform = "";
+    if (getComputedStyle(mega).position !== "absolute") return;
+    var margin = 12;
+    var rect = mega.getBoundingClientRect();
+    var overflowRight = rect.right - (window.innerWidth - margin);
+    var overflowLeft = margin - rect.left;
+    var shift = overflowRight > 0 ? -overflowRight : (overflowLeft > 0 ? overflowLeft : 0);
+    if (shift === 0) return;
+    var parentRect = item.getBoundingClientRect();
+    var newLeft = (rect.left - parentRect.left) + shift;
+    mega.style.transform = "none";
+    mega.style.left = newLeft + "px";
   }
 
   items.forEach(function (item) {
@@ -214,6 +239,7 @@ function initMegaMenu() {
       closeAll(item);
       item.classList.toggle("open", !isOpen);
       trig.setAttribute("aria-expanded", !isOpen ? "true" : "false");
+      if (!isOpen) positionMega(item);
     });
   });
 

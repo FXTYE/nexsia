@@ -8,6 +8,10 @@
    page's own <style> block, since those genuinely differ per page.
    ============================================================ */
 
+/* Hard safety net: nothing on the page (mega-menu, wide tables, etc.)
+   should ever be able to push the whole site into horizontal scroll. */
+html,body{overflow-x:hidden}
+
 .topbar{background:var(--ink);color:#fff;position:sticky;top:0;z-index:30}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
 .logo{font-weight:800;color:#fff;font-size:1.35rem;letter-spacing:-.02em;font-family:Sora,-apple-system,BlinkMacSystemFont,sans-serif}
@@ -24,7 +28,7 @@
 .nav-trig .chev{transition:transform .15s ease;flex-shrink:0}
 .nav-item.open .nav-trig{color:#fff}
 .nav-item.open .chev{transform:rotate(180deg)}
-.mega{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(15,27,45,.22);padding:22px;display:none;gap:28px;min-width:640px;z-index:40}
+.mega{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(15,27,45,.22);padding:22px;display:none;flex-wrap:wrap;gap:18px 28px;width:max-content;max-width:min(640px,calc(100vw - 24px));box-sizing:border-box;z-index:40}
 .nav-item.open .mega{display:flex}
 .mega-col{display:flex;flex-direction:column;min-width:140px}
 .topbar nav .mega-col a,.topbar nav .mega-col .mega-head{color:#3d4b5c;font-size:.87rem;text-decoration:none;padding:5px 0;white-space:nowrap;margin-left:0}
@@ -33,10 +37,9 @@
 .mega-head:hover{color:#1a56db!important}
 .svg-ic{vertical-align:-3px;flex-shrink:0}
 .cat-ic .svg-ic,.value .ic .svg-ic{vertical-align:middle;width:22px;height:22px}
-@media(max-width:1040px){.mega{left:0;transform:none;min-width:560px}}
 
 /* ---- narrow dropdowns: simple single-column menus (Site) ---- */
-.mega.narrow{min-width:200px}
+.mega.narrow{max-width:min(200px,calc(100vw - 24px))}
 
 /* ---- persistent header search: always visible, no click-to-reveal ---- */
 .nav-search{display:flex;align-items:center}
@@ -84,7 +87,7 @@ footer a{color:#c7d2e0}
   .nav-item{margin-left:0;width:100%}
   .nav-trig{width:100%;justify-content:space-between;padding:12px 16px;font-size:1rem;color:#c7d2e0}
   .nav-trig:hover{color:#fff}
-  .mega{position:static;transform:none;box-shadow:none;background:rgba(255,255,255,.08);border-radius:10px;padding:6px 8px 6px 20px;min-width:0;display:none;flex-direction:column;gap:2px;margin-bottom:4px}
+  .mega{position:static;transform:none;box-shadow:none;background:rgba(255,255,255,.08);border-radius:10px;padding:6px 8px 6px 20px;width:auto;max-width:none;display:none;flex-direction:column;gap:2px;margin-bottom:4px}
   .nav-item.open .mega{display:flex}
   .mega-col{min-width:0}
   .topbar nav .mega-col a,.topbar nav .mega-col .mega-head{color:#fff;padding:9px 8px;font-size:.95rem}
