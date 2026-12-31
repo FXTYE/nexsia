@@ -159,6 +159,9 @@ entirely from a deploy at least once before. Homepage priority `1.0`, pillar pag
 - New class names must not reuse `.win`, `.bar`, `.rev` or `.nm`: pages already style those.
 - Homepage screenshots on reviews sit in a `.shot-frame` browser-window frame (`shared.css`).
 - The footer promo strip is navy with an orange link (was purple).
+- Site-wide clean-up: `shared.css` (loaded after each page's own styles) overrides the shared
+  tokens for every page: white background, no card shadows, 14px radius, larger `h2`, more
+  section padding, grey eyebrow labels. Change those there, not per page.
 
 ## Launch-readiness state (audited 31 Dec 2026)
 
