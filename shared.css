@@ -115,3 +115,8 @@ figure:has(.vsslider.vs-noimg),figure:has(.shot-ph){display:none}
 /* Affiliate disclosure strip, shown under the header on pages with affiliate buttons (added by nexsia.js). */
 .aff-note{background:#eef2f8;border-bottom:1px solid #dfe5ee;color:#4a5768;font-size:.8rem;line-height:1.45;padding:7px 0}
 .aff-note a{color:inherit;text-decoration:underline}
+
+/* Homepage screenshot on review pages that had no screenshot frame of their own. */
+.home-shot{margin:22px 0 8px}
+.home-shot img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #dfe5ee;box-shadow:0 6px 22px rgba(15,27,45,.08)}
+.home-shot figcaption{font-size:.82rem;color:#64748b;margin-top:8px;text-align:center;font-style:italic}

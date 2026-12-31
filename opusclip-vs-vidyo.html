@@ -190,6 +190,29 @@
         <a class="cta-btn ghost" href="#" data-aff="vidyo">Try Vidyo.ai free →</a>
       </div>
     </div>
+
+    <!-- ============ INTERACTIVE VS SLIDER ============
+         Drag the VS handle to wipe between the two screenshots.
+         TO ADD YOUR IMAGES: capture a screenshot of each app, save them into an
+         images/ folder as images_demo_opusclip.png and images_demo_vidyo.png,
+         then this slider will show them automatically (it already points at
+         those filenames). Until then it shows a placeholder.
+           • vs-left  = OpusClip (revealed as you slide the handle RIGHT)
+           • vs-right = Vidyo.ai (revealed as you slide the handle LEFT)
+         Update the alt text to describe your real screenshots. -->
+    <figure>
+      <div class="vsslider" id="vs-opusclip-vidyo" style="--vs-pos:50%">
+        <img class="vs-right" src="images_demo_vidyo.png" alt="Vidyo.ai screenshot — swap for your own capture" data-src="images/vidyo-dashboard.png" onerror="this.closest('.vsslider').classList.add('vs-noimg')">
+        <img class="vs-left" src="images/opusclip-homepage.jpg" alt="OpusClip homepage" onerror="this.closest('.vsslider').classList.add('vs-noimg')">
+
+        <div class="vs-seam" aria-hidden="true"><i class="core"></i></div>
+        <div class="vs-handle" role="slider" tabindex="0" aria-label="Drag to compare OpusClip and Vidyo.ai screenshots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="vs-word"><span class="v">V</span><span class="s">S</span></span></div>
+        <span class="vs-hint">◄ Drag to compare ►</span>
+
+        <div class="vs-ph"><b><svg class="svg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg> Screenshot comparison</b><span>Two app screenshots load here with a draggable VS divider. Add <code>images_demo_opusclip.png</code> and <code>images_demo_vidyo.png</code> to see it live.</span></div>
+      </div>
+      <figcaption>Drag the VS handle to compare OpusClip and Vidyo.ai (add your own screenshots to activate)</figcaption>
+    </figure>
   </section>
 
   <section id="compare">
@@ -224,28 +247,6 @@
     </div>
 
     <!-- ============ SCREENSHOT SLOT ============ -->
-    <!-- ============ INTERACTIVE VS SLIDER ============
-         Drag the VS handle to wipe between the two screenshots.
-         TO ADD YOUR IMAGES: capture a screenshot of each app, save them into an
-         images/ folder as images_demo_opusclip.png and images_demo_vidyo.png,
-         then this slider will show them automatically (it already points at
-         those filenames). Until then it shows a placeholder.
-           • vs-left  = OpusClip (revealed as you slide the handle RIGHT)
-           • vs-right = Vidyo.ai (revealed as you slide the handle LEFT)
-         Update the alt text to describe your real screenshots. -->
-    <figure>
-      <div class="vsslider" id="vs-opusclip-vidyo" style="--vs-pos:50%">
-        <img class="vs-right" src="images_demo_vidyo.png" alt="Vidyo.ai screenshot — swap for your own capture" data-src="images/vidyo-dashboard.png" onerror="this.closest('.vsslider').classList.add('vs-noimg')">
-        <img class="vs-left" src="images/opusclip-homepage.jpg" alt="OpusClip homepage" onerror="this.closest('.vsslider').classList.add('vs-noimg')">
-
-        <div class="vs-seam" aria-hidden="true"><i class="core"></i></div>
-        <div class="vs-handle" role="slider" tabindex="0" aria-label="Drag to compare OpusClip and Vidyo.ai screenshots" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="vs-word"><span class="v">V</span><span class="s">S</span></span></div>
-        <span class="vs-hint">◄ Drag to compare ►</span>
-
-        <div class="vs-ph"><b><svg class="svg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg> Screenshot comparison</b><span>Two app screenshots load here with a draggable VS divider. Add <code>images_demo_opusclip.png</code> and <code>images_demo_vidyo.png</code> to see it live.</span></div>
-      </div>
-      <figcaption>Drag the VS handle to compare OpusClip and Vidyo.ai (add your own screenshots to activate)</figcaption>
-    </figure>
   </section>
 
   <section id="pros-cons">
