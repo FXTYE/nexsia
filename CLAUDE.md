@@ -151,6 +151,12 @@ entirely from a deploy at least once before. Homepage priority `1.0`, pillar pag
   Performance, Support, Ease of use, Value; and so on). The four sub-scores were drafted from
   each review's own pros, cons and cited ratings, and average to the overall score within
   0.05. Keep that true when changing any of them.
+- Comparison pages show a `.h2h` score strip above the quick-pick cards (53 of 59 pages: both
+  tools need a review scorecard with the same four criteria). The strip copies its numbers
+  from the two review pages, so after changing a review's sub-scores, rebuild the strips.
+  Sub-scores were checked against each comparison page's own category winners; keep them
+  consistent (e.g. don't score a tool lower on Speed than a rival the page says it beats).
+- New class names must not reuse `.win`, `.bar`, `.rev` or `.nm`: pages already style those.
 - Homepage screenshots on reviews sit in a `.shot-frame` browser-window frame (`shared.css`).
 - The footer promo strip is navy with an orange link (was purple).
 
