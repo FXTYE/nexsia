@@ -165,7 +165,9 @@ entirely from a deploy at least once before. Homepage priority `1.0`, pillar pag
 - **Site address.** No custom domain yet. Canonical tags, social tags, `sitemap.xml` and
   `robots.txt` all use `https://nexsia.pages.dev` with clean URLs (no `.html`, which is how
   Cloudflare Pages serves them). When a domain is bought, replace that base everywhere.
-- **Byline.** Reviews are "Reviewed by Tye Akbulut".
+- **Byline.** Reviews, comparisons and pillar pages carry a `.byline` (styles in `shared.css`):
+  Tye's photo (`images/tye-akbulut.jpg`, from his PROP3R admin profile), "Reviewed by Tye Akbulut"
+  linking to `about.html`, the last-updated line and a link to `review-methodology.html`.
 - **Unfinished screenshots are hidden, not removed.** `shared.css` hides the VS slider figure
   while either image is missing (`.vsslider.vs-noimg`) and the review "screenshot goes here"
   frame (`.shot-ph`). Adding the image files a slider expects brings it back automatically;
