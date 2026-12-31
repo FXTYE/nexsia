@@ -1,0 +1,41 @@
+name: Publish to Cloudflare Pages
+
+# Publishes the site to the existing "nexsia" Pages project (nexsia.pages.dev)
+# every time the main line is updated. Needs two repository secrets:
+#   CLOUDFLARE_API_TOKEN  - a token with "Cloudflare Pages: Edit" permission
+#   CLOUDFLARE_ACCOUNT_ID - the Cloudflare account ID
+# Until both are set, the publish step is skipped.
+
+on:
+  push:
+    branches: [claude/new-session-s7e7et]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect site files (leave out repo-only files)
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'CLAUDE.md' ./ "$RUNNER_TEMP/site/"
+      - name: Publish
+        if: env.CF_TOKEN != '' && env.CF_ACCOUNT != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ${{ runner.temp }}/site --project-name=nexsia --branch=main --commit-dirty=true
+      - name: Not configured yet
+        if: env.CF_TOKEN == '' || env.CF_ACCOUNT == ''
+        run: echo "Cloudflare secrets are not set, so nothing was published."
