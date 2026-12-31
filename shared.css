@@ -108,3 +108,10 @@ footer a{color:#c7d2e0}
   .fig-mobile{display:none}
   .fig-desktop{display:block;width:100%;height:auto}
 }
+
+/* Unfinished screenshot frames stay hidden until real captures are added:
+   the VS slider when either image is missing, and the review "screenshot goes here" frame. */
+figure:has(.vsslider.vs-noimg),figure:has(.shot-ph){display:none}
+/* Affiliate disclosure strip, shown under the header on pages with affiliate buttons (added by nexsia.js). */
+.aff-note{background:#eef2f8;border-bottom:1px solid #dfe5ee;color:#4a5768;font-size:.8rem;line-height:1.45;padding:7px 0}
+.aff-note a{color:inherit;text-decoration:underline}

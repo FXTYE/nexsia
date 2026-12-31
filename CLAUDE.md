@@ -1,7 +1,8 @@
 # Nexsia — Project Brief
 
 Static affiliate comparison site (no framework, no build step) deployed to Cloudflare
-Pages at `nexsia.pages.dev`. Currently ~59 HTML pages. Read this before making changes —
+Pages at `nexsia.pages.dev`. Currently ~130 HTML pages (the counts under "Content structure"
+below are from August 2026 and are out of date). Read this before making changes —
 several conventions below aren't obvious from the file structure alone.
 
 ## How the site is built
@@ -139,3 +140,21 @@ For any change touching multiple pages or shared files:
 `sitemap.xml` should be kept in sync with the page list — it has gone missing
 entirely from a deploy at least once before. Homepage priority `1.0`, pillar pages
 `0.9`, standard content `0.8`, utility/legal pages `0.4`.
+
+## Launch-readiness state (audited 31 Dec 2026)
+
+- **Site address.** No custom domain yet. Canonical tags, social tags, `sitemap.xml` and
+  `robots.txt` all use `https://nexsia.pages.dev` with clean URLs (no `.html`, which is how
+  Cloudflare Pages serves them). When a domain is bought, replace that base everywhere.
+- **Byline.** Reviews are "Reviewed by Tye Akbulut".
+- **Unfinished screenshots are hidden, not removed.** `shared.css` hides the VS slider figure
+  while either image is missing (`.vsslider.vs-noimg`) and the review "screenshot goes here"
+  frame (`.shot-ph`). Adding the image files a slider expects brings it back automatically;
+  a review frame needs its `.shot-ph` block swapped for an `<img>`.
+- **Affiliate disclosure.** `nexsia.js` (`showAffiliateNote`) adds a `.aff-note` strip under
+  the header on any page that has `a[data-aff]` buttons. Styles are in `shared.css`.
+- **Unsourced quotes.** 79 quoted user reviews carry `<!-- TODO: link source -->` inside the
+  `<cite>`. Each still needs a real source link, or the quote removed.
+- **Still open:** real affiliate URLs (all `"#"`), official logo files for the 7 customer-support
+  tools (currently stand-in SVGs), real app screenshots, a Google Analytics ID plus cookie
+  notice, and a price/date refresh (pages say Aug/Sept 2026).

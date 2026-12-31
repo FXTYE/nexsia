@@ -517,9 +517,21 @@ function initSiteSearch() {
   });
 }
 
+/* Affiliate disclosure: on any page with affiliate buttons, show a short
+   plain-English note directly under the header, before the first button. */
+function showAffiliateNote() {
+  var bar = document.querySelector(".topbar");
+  if (!bar || !document.querySelector("a[data-aff]") || document.querySelector(".aff-note")) return;
+  var note = document.createElement("div");
+  note.className = "aff-note";
+  note.innerHTML = '<div class="wrap">Nexsia is reader-supported. We may earn a commission if you buy through links on this page, at no extra cost to you. <a href="affiliate-disclosure.html">How this works</a></div>';
+  bar.insertAdjacentElement("afterend", note);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   initAnalytics();
   injectPartials().then(function () {
+    showAffiliateNote();
     applyAffiliateLinks();
     trackAffiliateClicks();
     initMobileMenu();
