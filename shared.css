@@ -55,10 +55,10 @@ html,body{overflow-x:hidden}
 .search-empty{padding:8px 10px;font-size:.85rem;color:#6b7887}
 
 /* ---- footer promo (site-wide OpenArt callout) ---- */
-.foot-promo{background:#2a1a52;color:#fff;padding:11px 0;text-align:center;font-size:.85rem}
+.foot-promo{background:#16243b;color:#c7d2e0;border-bottom:1px solid rgba(255,255,255,.08);padding:11px 0;text-align:center;font-size:.85rem}
 .foot-promo .wrap{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
-.foot-promo a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.foot-promo a:hover{color:#e4d4ff}
+.foot-promo a{color:#ff8a57;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.foot-promo a:hover{color:#ffb08c}
 @media(max-width:560px){.foot-promo{font-size:.8rem}}
 
 /* ---- footer ---- */
