@@ -195,3 +195,16 @@ figure:has(.vsslider.vs-noimg),figure:has(.shot-ph){display:none}
   .h2h-row{grid-template-columns:30px 1fr 1fr 30px;gap:6px 10px}
   .h2h-row .lab{grid-column:1/-1;grid-row:1;font-size:.82rem;color:#b6c3d6}
 }
+
+/* ---- Site-wide clean-up (31 Dec 2026): fewer boxes, more space ----
+   Every page sets the same design tokens in its own :root; this file loads after
+   those, so the values below win everywhere. Cards keep a hairline border and lose
+   their drop shadow; the page background is white; sections and headings breathe. */
+:root{--shadow:none;--bg:#fff;--radius:14px;--line:#e4e8ee}
+section{padding-top:56px;padding-bottom:56px}
+h2{font-size:1.72rem;letter-spacing:-.022em;line-height:1.18}
+.eyebrow{color:#6b7887;font-weight:600;letter-spacing:.07em}
+@media(max-width:640px){
+  section{padding-top:40px;padding-bottom:40px}
+  h2{font-size:1.45rem}
+}
