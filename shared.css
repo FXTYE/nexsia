@@ -222,3 +222,32 @@ h2{font-size:1.72rem;letter-spacing:-.022em;line-height:1.18}
   section{padding-top:40px;padding-bottom:40px}
   h2{font-size:1.45rem}
 }
+
+/* ---- "Best X" pages: score strip inside each pick (numbers copied from the review scorecard) ---- */
+.pick-score{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#0f1b2d;color:#fff;margin:16px 24px 0;border-radius:12px;padding:14px 18px}
+.ps-num{font-family:Sora,Inter,sans-serif;font-weight:800;font-size:2.3rem;line-height:1;letter-spacing:-.03em}
+.ps-num span{font-size:.9rem;font-weight:600;color:#93a4bd;margin-left:3px;letter-spacing:0}
+.ps-subs{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+.ps-subs div{display:grid;grid-template-columns:auto 1fr 28px;gap:10px;align-items:center}
+.ps-subs dt{font-size:.8rem;color:#dbe3ee;white-space:nowrap;min-width:92px}
+.ps-subs dd{display:contents}
+.ps-subs .pbar{height:5px;border-radius:3px;background:rgba(255,255,255,.14);display:block;overflow:hidden}
+.ps-subs .pbar i{display:block;height:100%;background:#ff6a2b;border-radius:3px}
+.ps-subs b{font-family:Sora,Inter,sans-serif;font-size:.84rem;text-align:right}
+@media(max-width:640px){
+  .pick-score{grid-template-columns:1fr;gap:12px;margin:14px 16px 0}
+  .ps-subs{grid-template-columns:1fr}
+}
+
+/* ---- Sticky "Try X" bar on phones (built by nexsia.js from the page's own main buttons) ---- */
+.sticky-cta{display:none}
+@media(max-width:680px){
+  .sticky-cta{display:flex;gap:10px;align-items:center;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid #e4e8ee;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -18px rgba(15,27,45,.5);transform:translateY(110%);transition:transform .22s ease;visibility:hidden}
+  .sticky-cta.on{transform:none;visibility:visible}
+  .sticky-cta .sc-lab{flex:1;min-width:0;font-size:.82rem;color:#6b7887;line-height:1.25}
+  .sticky-cta .sc-lab b{display:block;color:#0f1b2d;font-size:.98rem}
+  .sticky-cta a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:0 12px;border-radius:10px;background:#ff6a2b;color:#fff;font-weight:700;font-size:.95rem;text-decoration:none}
+  .sticky-cta a.alt{background:#fff;color:#0f1b2d;border:1.5px solid #0f1b2d}
+  .sticky-cta.one a{flex:none;padding:0 20px}
+}
+@media(prefers-reduced-motion:reduce){.sticky-cta{transition:none}}

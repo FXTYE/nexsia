@@ -517,6 +517,49 @@ function initSiteSearch() {
   });
 }
 
+/* Sticky "Try X" bar on phones. Built from the page's own main buttons (the review
+   scorecard button, or the two quick-pick buttons on a comparison page), so it always
+   points at the same affiliate slots. It appears once those buttons have scrolled out
+   of view and hides again near the footer. */
+function initStickyCta() {
+  if (!window.matchMedia || !window.matchMedia("(max-width:680px)").matches) return;
+  if (!("IntersectionObserver" in window) || document.querySelector(".sticky-cta")) return;
+  var single = document.querySelector(".scorecard a.cta-btn[data-aff]");
+  var pair = single ? [] : Array.prototype.slice.call(document.querySelectorAll(".quickpick a[data-aff]"), 0, 2);
+  var sources = single ? [single] : pair;
+  if (!sources.length || (!single && sources.length < 2)) return;
+  var bar = document.createElement("div");
+  bar.className = "sticky-cta" + (single ? " one" : "");
+  if (single) {
+    var score = document.querySelector(".scorecard .sc-num");
+    var lab = document.createElement("div");
+    lab.className = "sc-lab";
+    lab.innerHTML = "<b></b>Nexsia score";
+    lab.querySelector("b").textContent = score ? score.textContent.replace(/\s+/g, "") : "";
+    bar.appendChild(lab);
+  }
+  sources.forEach(function (src, i) {
+    var a = document.createElement("a");
+    ["href", "data-aff", "target", "rel", "aria-disabled"].forEach(function (k) {
+      if (src.hasAttribute(k)) a.setAttribute(k, src.getAttribute(k));
+    });
+    a.textContent = src.textContent.replace(/\s*(\u2192|free)\s*$/i, "").replace(/\s*\u2192\s*$/, "").trim();
+    if (i === 1) a.className = "alt";
+    bar.appendChild(a);
+  });
+  document.body.appendChild(bar);
+  var past = false, nearEnd = false;
+  function sync() { bar.classList.toggle("on", past && !nearEnd); }
+  var anchor = single ? single : document.querySelector(".quickpick");
+  new IntersectionObserver(function (es) {
+    var e = es[0];
+    past = !e.isIntersecting && e.boundingClientRect.top < 0;
+    sync();
+  }).observe(anchor);
+  var foot = document.querySelector("footer");
+  if (foot) new IntersectionObserver(function (es) { nearEnd = es[0].isIntersecting; sync(); }).observe(foot);
+}
+
 /* Affiliate disclosure: on any page with affiliate buttons, show a short
    plain-English note directly under the header, before the first button. */
 function showAffiliateNote() {
@@ -533,6 +576,7 @@ document.addEventListener("DOMContentLoaded", function () {
   injectPartials().then(function () {
     showAffiliateNote();
     applyAffiliateLinks();
+    initStickyCta();
     trackAffiliateClicks();
     initMobileMenu();
     initMegaMenu();

@@ -159,6 +159,13 @@ entirely from a deploy at least once before. Homepage priority `1.0`, pillar pag
 - New class names must not reuse `.win`, `.bar`, `.rev` or `.nm`: pages already style those.
 - Homepage screenshots on reviews sit in a `.shot-frame` browser-window frame (`shared.css`).
 - The footer promo strip is navy with an orange link (was purple).
+- Homepage hero has a "compare A vs B" picker (`#picker` in `index.html`). Its inline script
+  holds the list of comparison pages and tool names; add a pair there when a new comparison
+  page is created.
+- "Best X" pages show a `.pick-score` strip in each pick, copied from that tool's review
+  scorecard (rebuild after changing review scores). Canva has no review, so it keeps stars.
+- Phones get a sticky button bar (`initStickyCta` in `nexsia.js`, `.sticky-cta` in
+  `shared.css`) built from the review scorecard button or the two quick-pick buttons.
 - Site-wide clean-up: `shared.css` (loaded after each page's own styles) overrides the shared
   tokens for every page: white background, no card shadows, 14px radius, larger `h2`, more
   section padding, grey eyebrow labels. Change those there, not per page.
