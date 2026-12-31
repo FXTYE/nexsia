@@ -138,7 +138,12 @@
   .marquee-row+.marquee-row{margin-top:18px}
   .marquee{display:flex;width:max-content;will-change:transform;transform:translateZ(0)}
   .marquee.scroll-left{animation:scroll-left 110s linear infinite}
-  .marquee.scroll-right{animation:scroll-right 110s linear infinite}
+  /* Second row runs the same scroll-left animation as the first, mirrored, so it moves right.
+     iOS Safari leaves a row blank until tapped when its animation STARTS on an offset
+     transform (the old scroll-right keyframes began at translateX(-50%)), so this row
+     must start at translateX(0) like the first one. The logos are flipped back individually. */
+  .marquee-row.mq-flip{transform:scaleX(-1)}
+  .marquee-row.mq-flip .brand{transform:scaleX(-1)}
   .logos:hover .marquee{animation-play-state:paused}
   .marquee .track{display:flex;align-items:center;gap:46px;padding-right:46px}
   .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.15rem;color:#64748b;white-space:nowrap;opacity:.7;transition:opacity .2s}
@@ -146,7 +151,6 @@
   .brand svg{flex-shrink:0}
   .brand img{height:22px;width:auto;display:block}
   @keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @keyframes scroll-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
   @media(prefers-reduced-motion:reduce){.marquee{animation:none;flex-wrap:wrap;justify-content:center;gap:30px}}
 
 
@@ -233,8 +237,8 @@
     </div>
     </div>
   </div>
-  <div class="marquee-row">
-    <div class="marquee scroll-right">
+  <div class="marquee-row mq-flip">
+    <div class="marquee scroll-left">
     <div class="track">
       <span class="brand"><img src="images/getresponse-logo-clean.png" alt="GetResponse"></span>
       <span class="brand"><img src="images/hostinger-logo-clean.png" alt="Hostinger"></span>
