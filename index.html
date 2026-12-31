@@ -163,19 +163,44 @@
       -webkit-overflow-scrolling:touch}
   }
 
-  /* Hero "compare A vs B" picker */
-  .picker{display:grid;grid-template-columns:1fr auto 1fr auto;gap:10px;align-items:end;max-width:760px;margin:0 auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px;text-align:left}
-  .pk-field{display:flex;flex-direction:column;gap:5px;min-width:0}
-  .pk-field span{font-size:.76rem;color:#b6c6e0;padding-left:4px}
-  .pk-field select{appearance:none;-webkit-appearance:none;width:100%;height:50px;border-radius:10px;border:1px solid transparent;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230f1b2d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;padding:0 38px 0 14px;font:600 1rem Inter,system-ui,sans-serif;color:#0f1b2d;cursor:pointer}
-  .pk-field select:disabled{background-color:#d9e0ec;color:#5d6b80;cursor:not-allowed}
-  .pk-field select:focus-visible,.picker button:focus-visible{outline:3px solid #ffb08c;outline-offset:2px}
-  .pk-vs{align-self:end;height:50px;display:flex;align-items:center;font-weight:700;color:#b6c6e0;padding:0 2px}
-  .picker .cta-btn{height:50px;border:none;cursor:pointer;font-family:inherit;padding:0 26px;box-shadow:none}
+  /* Hero "compare A vs B" picker: two buttons that open a custom app chooser */
+  .picker{display:grid;grid-template-columns:1fr auto 1fr auto;gap:10px;align-items:center;max-width:780px;margin:0 auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:12px}
+  .pk-trigger{display:flex;align-items:center;gap:10px;width:100%;min-width:0;height:52px;border-radius:10px;border:none;background:#fff;padding:0 14px;font:600 1rem Inter,system-ui,sans-serif;color:#0f1b2d;cursor:pointer;text-align:left}
+  .pk-trigger .pk-val{flex:1;min-width:0;display:flex;align-items:center;gap:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pk-trigger .pk-val img{height:26px;width:auto;max-width:150px;object-fit:contain;flex:none}
+  .pk-trigger .pk-chev{flex:none;color:#0f1b2d}
+  .pk-trigger.empty .pk-val{color:#5d6b80;font-weight:500}
+  .pk-trigger:disabled{background:#c9d3e3;cursor:not-allowed}
+  .pk-trigger:disabled .pk-val,.pk-trigger:disabled .pk-chev{color:#6b7a91}
+  .pk-trigger:focus-visible,.picker .cta-btn:focus-visible,.pk-row:focus-visible,.pk-close:focus-visible,.pk-search:focus-visible{outline:3px solid #ffb08c;outline-offset:2px}
+  .pk-vs{font-weight:700;color:#b6c6e0;padding:0 2px}
+  .picker .cta-btn{height:52px;border:none;cursor:pointer;font-family:inherit;padding:0 26px;box-shadow:none}
   .picker .cta-btn:disabled{opacity:.55;cursor:not-allowed}
   .pk-pop{margin:18px auto 0;font-size:.88rem;color:#93a7c6;display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap}
   .pk-pop a{color:#dbe6f7;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
   .pk-pop a:hover{color:#fff;text-decoration-color:#fff}
+  /* the chooser: centred dialog on desktop, bottom sheet on phones */
+  .pk-backdrop{position:fixed;inset:0;z-index:90;background:rgba(9,16,29,.55);opacity:0;transition:opacity .18s ease}
+  .pk-backdrop.on{opacity:1}
+  .pk-panel{position:fixed;z-index:91;left:50%;top:50%;width:min(460px,calc(100vw - 32px));max-height:min(620px,82vh);transform:translate(-50%,-48%);opacity:0;transition:transform .18s ease,opacity .18s ease;background:#fff;color:#0f1b2d;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;text-align:left;box-shadow:0 30px 80px -20px rgba(9,16,29,.55)}
+  .pk-panel.on{transform:translate(-50%,-50%);opacity:1}
+  .pk-panel[hidden],.pk-backdrop[hidden]{display:none}
+  .pk-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 10px}
+  .pk-head strong{font:700 1.08rem Sora,Inter,sans-serif;letter-spacing:-.01em}
+  .pk-close{width:36px;height:36px;border-radius:50%;border:none;background:#eef1f6;color:#0f1b2d;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+  .pk-search{flex:none;margin:0 18px 10px;height:46px;min-height:46px;box-sizing:border-box;border-radius:10px;border:1px solid #d5dce6;padding:0 14px;font:500 1rem Inter,system-ui,sans-serif;color:#0f1b2d;background:#f6f8fb;-webkit-appearance:none;appearance:none}
+  .pk-search[hidden]{display:none}
+  .pk-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 10px 14px;overscroll-behavior:contain}
+  .pk-group{font-size:.78rem;font-weight:600;color:#6b7887;padding:14px 8px 6px}
+  .pk-row{display:flex;align-items:center;gap:14px;width:100%;border:none;background:none;padding:8px;border-radius:10px;cursor:pointer;font:600 1rem Inter,system-ui,sans-serif;color:#0f1b2d;text-align:left}
+  .pk-row:hover{background:#f1f4f9}
+  .pk-row .pk-logo{width:86px;height:42px;border:1px solid #e4e8ee;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;padding:6px 9px;flex:none}
+  .pk-row .pk-logo img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .pk-row .pk-name{flex:1;min-width:0}
+  .pk-row .pk-tick{width:20px;height:20px;flex:none;color:#ff6a2b;visibility:hidden}
+  .pk-row[aria-selected="true"]{background:#fff4ee}
+  .pk-row[aria-selected="true"] .pk-tick{visibility:visible}
+  .pk-empty{padding:22px 10px;color:#6b7887;font-size:.95rem}
   @media(max-width:700px){
     /* compact hero so the whole picker shows on a phone before scrolling */
     .hero{padding:26px 0 34px}
@@ -183,13 +208,17 @@
     .hero h1{font-size:1.85rem;line-height:1.12}
     .hero p.sub{font-size:.95rem;line-height:1.5;margin-bottom:16px}
     .picker{grid-template-columns:1fr;gap:8px;padding:10px}
-    .pk-field span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-    .pk-field select,.picker .cta-btn{height:46px}
+    .pk-trigger,.picker .cta-btn{height:48px}
     .pk-vs{display:none}
     .picker .cta-btn{width:100%;justify-content:center}
     .pk-pop{margin-top:14px;font-size:.84rem;gap:6px 14px}
     .trust{margin-top:16px}
+    .pk-panel{left:0;right:0;top:auto;bottom:0;width:100%;max-height:82vh;max-height:82dvh;border-radius:20px 20px 0 0;transform:translateY(24px);padding-bottom:env(safe-area-inset-bottom)}
+    .pk-panel.on{transform:none}
+    .pk-head{padding-top:18px}
+    .pk-row{padding:9px 8px}
   }
+  @media(prefers-reduced-motion:reduce){.pk-panel,.pk-backdrop{transition:none}}
 </style>
 <link rel="stylesheet" href="shared.css">
 </head>
@@ -205,9 +234,9 @@
     <h1>Which app should you actually use?</h1>
     <p class="sub">Nexsia compares the software that runs online businesses — funnels, course platforms, creator tools and more — head to head, so you can pick the right one without the guesswork or the hype.</p>
     <form class="picker" id="picker" action="#categories">
-      <label class="pk-field"><span>Compare</span><select id="pk-a" aria-label="First app"><option value="">Choose an app</option><option value="activecampaign">ActiveCampaign</option><option value="bluehost">Bluehost</option><option value="capcut">CapCut</option><option value="circle">Circle</option><option value="clickfunnels">ClickFunnels</option><option value="cloudways">Cloudways</option><option value="copyai">Copy.ai</option><option value="crisp">Crisp</option><option value="cyberghost">CyberGhost</option><option value="descript">Descript</option><option value="elevenlabs">ElevenLabs</option><option value="expressvpn">ExpressVPN</option><option value="freshdesk">Freshdesk</option><option value="getresponse">GetResponse</option><option value="gohighlevel">GoHighLevel</option><option value="gorgias">Gorgias</option><option value="higgsfield">Higgsfield</option><option value="hostinger">Hostinger</option><option value="intercom">Intercom</option><option value="jasper">Jasper</option><option value="kajabi">Kajabi</option><option value="kit">Kit</option><option value="kling">Kling AI</option><option value="mailchimp">Mailchimp</option><option value="manychat">ManyChat</option><option value="murf">Murf</option><option value="nordvpn">NordVPN</option><option value="openart">OpenArt</option><option value="opusclip">OpusClip</option><option value="protonvpn">ProtonVPN</option><option value="runway">Runway</option><option value="siteground">SiteGround</option><option value="skool">Skool</option><option value="sora">Sora</option><option value="surfshark">Surfshark</option><option value="systeme">Systeme.io</option><option value="teachable">Teachable</option><option value="tidio">Tidio</option><option value="tubebuddy">TubeBuddy</option><option value="veo">Veo 3</option><option value="vidiq">vidIQ</option><option value="vidyo">Vidyo.ai</option><option value="zendesk">Zendesk</option></select></label>
+      <button type="button" class="pk-trigger" id="pk-a" aria-haspopup="dialog" aria-expanded="false"><span class="pk-val">Choose an app</span><svg class="pk-chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span class="pk-vs" aria-hidden="true">vs</span>
-      <label class="pk-field"><span>With</span><select id="pk-b" aria-label="Second app" disabled><option value="">Then choose a second app</option></select></label>
+      <button type="button" class="pk-trigger" id="pk-b" aria-haspopup="dialog" aria-expanded="false" disabled><span class="pk-val">Then choose a second app</span><svg class="pk-chev" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="cta-btn" type="submit" id="pk-go" disabled>Compare</button>
     </form>
     <p class="pk-pop">Popular: <a href="nordvpn-vs-expressvpn.html">NordVPN vs ExpressVPN</a><a href="clickfunnels-vs-kajabi.html">ClickFunnels vs Kajabi</a><a href="hostinger-vs-siteground.html">Hostinger vs SiteGround</a><a href="#categories">All categories</a></p>
@@ -538,29 +567,97 @@
 
 <script src="nexsia.js"></script>
 <script>
-/* Homepage picker: second list only offers apps that have a head-to-head page with the first. */
+/* Homepage picker. Two buttons open one app chooser (bottom sheet on phones, dialog on
+   desktop). The second chooser only lists apps that have a head-to-head page with the first.
+   When a comparison page is added, add its pair to PAIRS (and the app to APPS if it is new). */
 (function(){
   var PAIRS=[["bluehost","siteground"],["clickfunnels","gohighlevel"],["clickfunnels","kajabi"],["clickfunnels","systeme"],["cloudways","bluehost"],["cloudways","hostinger"],["cloudways","siteground"],["crisp","intercom"],["descript","capcut"],["elevenlabs","murf"],["expressvpn","cyberghost"],["expressvpn","protonvpn"],["expressvpn","surfshark"],["freshdesk","gorgias"],["freshdesk","intercom"],["getresponse","activecampaign"],["getresponse","mailchimp"],["hostinger","bluehost"],["hostinger","siteground"],["intercom","gorgias"],["jasper","copyai"],["kajabi","teachable"],["kit","activecampaign"],["kling","higgsfield"],["kling","runway"],["kling","veo"],["mailchimp","activecampaign"],["mailchimp","kit"],["manychat","intercom"],["manychat","tidio"],["nordvpn","cyberghost"],["nordvpn","expressvpn"],["nordvpn","protonvpn"],["nordvpn","surfshark"],["openart","higgsfield"],["openart","kling"],["openart","runway"],["openart","sora"],["openart","veo"],["opusclip","vidyo"],["protonvpn","cyberghost"],["runway","higgsfield"],["skool","circle"],["skool","kajabi"],["sora","higgsfield"],["sora","kling"],["sora","runway"],["sora","veo"],["surfshark","cyberghost"],["surfshark","protonvpn"],["tidio","crisp"],["tidio","freshdesk"],["tidio","intercom"],["veo","higgsfield"],["veo","runway"],["vidiq","tubebuddy"],["zendesk","freshdesk"],["zendesk","gorgias"],["zendesk","intercom"]];
-  var NAMES={"bluehost":"Bluehost","siteground":"SiteGround","clickfunnels":"ClickFunnels","gohighlevel":"GoHighLevel","kajabi":"Kajabi","systeme":"Systeme.io","cloudways":"Cloudways","hostinger":"Hostinger","crisp":"Crisp","intercom":"Intercom","descript":"Descript","capcut":"CapCut","elevenlabs":"ElevenLabs","murf":"Murf","expressvpn":"ExpressVPN","cyberghost":"CyberGhost","protonvpn":"ProtonVPN","surfshark":"Surfshark","freshdesk":"Freshdesk","gorgias":"Gorgias","getresponse":"GetResponse","activecampaign":"ActiveCampaign","mailchimp":"Mailchimp","jasper":"Jasper","copyai":"Copy.ai","teachable":"Teachable","kit":"Kit","kling":"Kling AI","higgsfield":"Higgsfield","runway":"Runway","veo":"Veo 3","manychat":"ManyChat","tidio":"Tidio","nordvpn":"NordVPN","openart":"OpenArt","sora":"Sora","opusclip":"OpusClip","vidyo":"Vidyo.ai","skool":"Skool","circle":"Circle","vidiq":"vidIQ","tubebuddy":"TubeBuddy","zendesk":"Zendesk"};
-  var a=document.getElementById("pk-a"),b=document.getElementById("pk-b"),go=document.getElementById("pk-go"),form=document.getElementById("picker");
-  if(!a||!b||!go||!form)return;
+  var APPS={"nordvpn":["NordVPN","images/nordvpn-logo-clean.png"],"expressvpn":["ExpressVPN","images/expressvpn-logo-clean.png"],"surfshark":["Surfshark","images/surfshark-logo-clean.png"],"protonvpn":["ProtonVPN","images/protonvpn-logo-clean.png"],"cyberghost":["CyberGhost","images/cyberghost-logo-clean.png"],"hostinger":["Hostinger","images/hostinger-logo-clean.png"],"siteground":["SiteGround","images/siteground-logo-clean.png"],"bluehost":["Bluehost","images/bluehost-logo-clean.png"],"cloudways":["Cloudways","images/cloudways-logo-clean.png"],"mailchimp":["Mailchimp","images/mailchimp-logo-clean.png"],"kit":["Kit","images/kit-logo-clean.svg"],"activecampaign":["ActiveCampaign","images/activecampaign-logo-clean.svg"],"getresponse":["GetResponse","images/getresponse-logo-clean.png"],"openart":["OpenArt","images/openart-logo-clean.png"],"kling":["Kling AI","images/kling-logo-clean.png"],"runway":["Runway","images/runway-logo-clean.png"],"sora":["Sora","images/sora-logo-clean.jpg"],"veo":["Veo 3","images/veo-logo-clean.png"],"higgsfield":["Higgsfield","images/higgsfield-logo-clean.png"],"zendesk":["Zendesk","images/zendesk-logo-clean.svg"],"freshdesk":["Freshdesk","images/freshdesk-logo-clean.svg"],"gorgias":["Gorgias","images/gorgias-logo-clean.svg"],"intercom":["Intercom","images/intercom-logo-clean.svg"],"tidio":["Tidio","images/tidio-logo-clean.svg"],"crisp":["Crisp","images/crisp-logo-clean.svg"],"manychat":["ManyChat","images/manychat-logo-clean.svg"],"clickfunnels":["ClickFunnels","images/clickfunnels-logo-clean.png"],"gohighlevel":["GoHighLevel","images/gohighlevel-logo-clean.png"],"kajabi":["Kajabi","images/kajabi-logo-clean.png"],"skool":["Skool","images/skool-logo-clean.png"],"systeme":["Systeme.io","images/systeme-logo-clean.png"],"teachable":["Teachable","images/teachable-logo-clean.svg"],"circle":["Circle","images/circle-logo-clean.png"],"opusclip":["OpusClip","images/opusclip-logo-clean.png"],"vidyo":["Vidyo.ai","images/vidyo-logo-clean.png"],"vidiq":["vidIQ","images/vidiq-logo-clean.png"],"tubebuddy":["TubeBuddy","images/tubebuddy-logo-clean.png"],"elevenlabs":["ElevenLabs","images/elevenlabs-logo-clean.png"],"murf":["Murf","images/murf-logo-clean.png"],"descript":["Descript","images/descript-logo-clean.png"],"capcut":["CapCut","images/capcut-logo-clean.png"],"jasper":["Jasper","images/jasper-logo-clean.png"],"copyai":["Copy.ai","images/copyai-logo-clean.png"]};
+  var GROUPS=[["VPN & security",["nordvpn","expressvpn","surfshark","protonvpn","cyberghost"]],["Web hosting",["hostinger","siteground","bluehost","cloudways"]],["Email marketing",["mailchimp","kit","activecampaign","getresponse"]],["AI video",["openart","kling","runway","sora","veo","higgsfield"]],["Customer support",["zendesk","freshdesk","gorgias","intercom","tidio","crisp","manychat"]],["Funnels, courses & community",["clickfunnels","gohighlevel","kajabi","skool","systeme","teachable","circle"]],["Creator tools",["opusclip","vidyo","vidiq","tubebuddy","elevenlabs","murf","descript","capcut"]],["Copywriting",["jasper","copyai"]]];
+  var form=document.getElementById("picker"),ta=document.getElementById("pk-a"),tb=document.getElementById("pk-b"),go=document.getElementById("pk-go");
+  if(!form||!ta||!tb||!go)return;
+  var state={a:"",b:""},which="",lastFocus=null;
+  var backdrop=document.createElement("div");backdrop.className="pk-backdrop";backdrop.hidden=true;
+  var panel=document.createElement("div");panel.className="pk-panel";panel.hidden=true;panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");
+  panel.innerHTML='<div class="pk-head"><strong></strong><button type="button" class="pk-close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><input type="search" class="pk-search" placeholder="Search apps" aria-label="Search apps" autocomplete="off"><div class="pk-list" role="listbox"></div>';
+  document.body.appendChild(backdrop);document.body.appendChild(panel);
+  var title=panel.querySelector("strong"),search=panel.querySelector(".pk-search"),list=panel.querySelector(".pk-list");
+  function partners(x){var out=[];PAIRS.forEach(function(p){if(p[0]===x)out.push(p[1]);else if(p[1]===x)out.push(p[0]);});return out;}
   function page(x,y){for(var i=0;i<PAIRS.length;i++){var p=PAIRS[i];if((p[0]===x&&p[1]===y)||(p[0]===y&&p[1]===x))return p[0]+"-vs-"+p[1]+".html";}return "";}
-  function fill(){
-    var x=a.value,list=[];
-    PAIRS.forEach(function(p){if(p[0]===x)list.push(p[1]);else if(p[1]===x)list.push(p[0]);});
-    list.sort(function(m,n){return NAMES[m].toLowerCase()<NAMES[n].toLowerCase()?-1:1;});
-    b.innerHTML="";
-    var first=document.createElement("option");first.value="";first.textContent=x?"Compare with\u2026":"Then choose a second app";b.appendChild(first);
-    list.forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=NAMES[k];b.appendChild(o);});
-    b.disabled=!x;
-    if(list.length===1){b.value=list[0];}
-    go.disabled=!(x&&b.value);
+  function row(k,selected){
+    var b=document.createElement("button");b.type="button";b.className="pk-row";b.setAttribute("role","option");b.setAttribute("aria-selected",selected?"true":"false");b.dataset.k=k;
+    var logo=document.createElement("span");logo.className="pk-logo";
+    if(APPS[k][1]){var im=document.createElement("img");im.src=APPS[k][1];im.alt="";im.loading="lazy";logo.appendChild(im);}
+    var nm=document.createElement("span");nm.className="pk-name";nm.textContent=APPS[k][0];
+    b.appendChild(logo);b.appendChild(nm);
+    b.insertAdjacentHTML("beforeend",'<svg class="pk-tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    return b;
   }
-  a.addEventListener("change",fill);
-  b.addEventListener("change",function(){go.disabled=!(a.value&&b.value);});
-  form.addEventListener("submit",function(e){e.preventDefault();var u=page(a.value,b.value);if(u)window.location.href=u;});
-  window.addEventListener("pageshow",fill);
+  function render(){
+    var q=search.value.trim().toLowerCase(),n=0;list.innerHTML="";
+    function add(k,sel){if(q&&APPS[k][0].toLowerCase().indexOf(q)<0)return false;list.appendChild(row(k,sel));n++;return true;}
+    if(which==="a"){
+      GROUPS.forEach(function(g){
+        var h=document.createElement("div");h.className="pk-group";h.textContent=g[0];list.appendChild(h);
+        var any=false;g[1].forEach(function(k){if(add(k,state.a===k))any=true;});
+        if(!any)list.removeChild(h);
+      });
+    }else{
+      partners(state.a).sort(function(m,o){return APPS[m][0].toLowerCase()<APPS[o][0].toLowerCase()?-1:1;}).forEach(function(k){add(k,state.b===k);});
+    }
+    if(!n){var e=document.createElement("div");e.className="pk-empty";e.textContent="No apps match that search.";list.appendChild(e);}
+  }
+  function show(t,k,placeholder){
+    var v=t.querySelector(".pk-val");v.textContent="";
+    if(k){if(APPS[k][1]){var im=document.createElement("img");im.src=APPS[k][1];im.alt=APPS[k][0];v.appendChild(im);}else{v.textContent=APPS[k][0];}t.classList.remove("empty");t.setAttribute("aria-label",APPS[k][0]+", change app");}
+    else{v.textContent=placeholder;t.classList.add("empty");t.removeAttribute("aria-label");}
+  }
+  function sync(){
+    show(ta,state.a,"Choose an app");
+    show(tb,state.b,state.a?"Compare with\u2026":"Then choose a second app");
+    tb.disabled=!state.a;go.disabled=!(state.a&&state.b);
+  }
+  function open(w){
+    which=w;lastFocus=w==="a"?ta:tb;
+    title.textContent=w==="a"?"Choose an app":"Compare "+APPS[state.a][0]+" with";
+    panel.setAttribute("aria-label",title.textContent);
+    search.value="";search.hidden=(w==="b");
+    render();
+    backdrop.hidden=false;panel.hidden=false;lastFocus.setAttribute("aria-expanded","true");
+    document.documentElement.style.overflow="hidden";
+    requestAnimationFrame(function(){backdrop.classList.add("on");panel.classList.add("on");});
+    list.scrollTop=0;
+    var sel=list.querySelector('[aria-selected="true"]');
+    if(sel&&sel.scrollIntoView)sel.scrollIntoView({block:"center"});
+    if(window.matchMedia("(min-width:701px)").matches)(w==="a"?search:(list.querySelector(".pk-row")||panel)).focus();
+  }
+  function close(refocus){
+    if(panel.hidden)return;
+    backdrop.classList.remove("on");panel.classList.remove("on");
+    panel.hidden=true;backdrop.hidden=true;document.documentElement.style.overflow="";
+    ta.setAttribute("aria-expanded","false");tb.setAttribute("aria-expanded","false");
+    if(refocus&&lastFocus)lastFocus.focus();
+  }
+  ta.addEventListener("click",function(){open("a");});
+  tb.addEventListener("click",function(){if(state.a)open("b");});
+  backdrop.addEventListener("click",function(){close(true);});
+  panel.querySelector(".pk-close").addEventListener("click",function(){close(true);});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true);});
+  search.addEventListener("input",render);
+  list.addEventListener("click",function(e){
+    var r=e.target.closest(".pk-row");if(!r)return;var k=r.dataset.k;
+    if(which==="a"){
+      if(state.a!==k){state.a=k;state.b="";}
+      var ps=partners(k);
+      if(ps.length===1)state.b=ps[0];
+      sync();close(false);
+      if(ps.length>1&&!state.b)open("b");else go.focus();
+    }else{state.b=k;sync();close(false);go.focus();}
+  });
+  form.addEventListener("submit",function(e){e.preventDefault();var u=page(state.a,state.b);if(u)window.location.href=u;});
+  sync();
 })();
 </script>
+
 </body>
 </html>

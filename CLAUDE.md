@@ -159,9 +159,11 @@ entirely from a deploy at least once before. Homepage priority `1.0`, pillar pag
 - New class names must not reuse `.win`, `.bar`, `.rev` or `.nm`: pages already style those.
 - Homepage screenshots on reviews sit in a `.shot-frame` browser-window frame (`shared.css`).
 - The footer promo strip is navy with an orange link (was purple).
-- Homepage hero has a "compare A vs B" picker (`#picker` in `index.html`). Its inline script
-  holds the list of comparison pages and tool names; add a pair there when a new comparison
-  page is created.
+- Homepage hero has a "compare A vs B" picker (`#picker` in `index.html`): two buttons open a
+  custom app chooser (bottom sheet on phones, dialog on desktop) with logos, category groups
+  and search. It replaced native `<select>` menus, which looked cheap on iPhone; don't go back
+  to them. Its inline script holds `PAIRS` (comparison pages), `APPS` (name and logo) and
+  `GROUPS` (categories): update those when a comparison page or tool is added.
 - "Best X" pages show a `.pick-score` strip in each pick, copied from that tool's review
   scorecard (rebuild after changing review scores). Canva has no review, so it keeps stars.
 - Phones get a sticky button bar (`initStickyCta` in `nexsia.js`, `.sticky-cta` in
