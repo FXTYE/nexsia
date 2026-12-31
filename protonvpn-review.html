@@ -215,17 +215,35 @@
       </div>
     </div>
 
-    <div class="rating-row">
-      <div class="rating-block">
-        <div class="rating-num">4.5</div>
-        <div class="stars">★★★★½</div>
-        <div class="rating-label">Our overall score</div>
+    <div class="scorecard">
+      <div class="sc-score">
+        <div class="sc-num">4.5<span>/5</span></div>
+        <div class="sc-right">
+          <div class="sc-meter" role="img" aria-label="4.5 out of 5"><i></i><i></i><i></i><i></i><i style="--f:50%"></i></div>
+          <div class="sc-cap">Nexsia score</div>
+        </div>
       </div>
-      <div class="ext-scores">
+      <dl class="sc-subs">
+        <div><dt>Speed</dt><dd><span class="bar"><i style="width:82%"></i></span><b>4.1</b></dd></div>
+        <div><dt>Privacy</dt><dd><span class="bar"><i style="width:98%"></i></span><b>4.9</b></dd></div>
+        <div><dt>Ease of use</dt><dd><span class="bar"><i style="width:88%"></i></span><b>4.4</b></dd></div>
+        <div><dt>Value</dt><dd><span class="bar"><i style="width:94%"></i></span><b>4.7</b></dd></div>
+      </dl>
+      <div class="sc-side">
+        <dl class="sc-facts">
+          <div><dt>Starting price</dt><dd>Free plan</dd></div>
+          <div><dt>Paid from</dt><dd>$2.99/mo</dd></div>
+          <div><dt>Devices</dt><dd>1 (free) / 10 (paid)</dd></div>
+          <div><dt>Best for</dt><dd>Privacy + free tier</dd></div>
+        </dl>
+        <a class="cta-btn" href="#" data-aff="protonvpn">Try ProtonVPN</a>
+        <div class="cta-sub">Genuinely free plan available · Paid plans from $2.99/mo</div>
+      </div>
+    </div>
+    <div class="ext-scores sc-ext">
         <div class="ext-score"><b>Free plan</b> with no data cap</div>
         <div class="ext-score"><b>Independently audited</b> no-logs policy</div>
       </div>
-    </div>
 
     <div class="sentiment">
       <div class="bars">
@@ -240,10 +258,7 @@
       </div>
     </div>
 
-    <div class="cta-wrap">
-      <a class="cta-btn" href="#" data-aff="protonvpn">Try ProtonVPN →</a>
-      <div class="cta-sub">Genuinely free plan available · Paid plans from $2.99/mo</div>
-    </div>
+
   </section>
 
   <section style="border-top:none;padding-top:8px">
@@ -264,16 +279,14 @@
           <li>Speeds on the free tier are noticeably slower than any paid VPN here</li>
         </ul>
       </div>
-      <div class="facts">
-        <div class="fact"><div class="k">Starting price</div><div class="v">Free plan</div></div>
-        <div class="fact"><div class="k">Paid from</div><div class="v">$2.99/mo</div></div>
-        <div class="fact"><div class="k">Devices</div><div class="v">1 (free) / 10 (paid)</div></div>
-        <div class="fact"><div class="k">Best for</div><div class="v">Privacy + free tier</div></div>
-      </div>
+
     </div>
 
-    <figure>
-      <img src="images/protonvpn-homepage.jpg" alt="ProtonVPN homepage" width="1600" height="900" loading="lazy">
+    <figure class="shot-frame">
+      <div class="win">
+        <div class="chrome"><i></i><i></i><i></i><span>protonvpn.com</span></div>
+        <img src="images/protonvpn-homepage.jpg" alt="ProtonVPN homepage" width="1600" height="900" loading="lazy">
+      </div>
       <figcaption>The ProtonVPN homepage, captured December 2026</figcaption>
     </figure>
   </section>

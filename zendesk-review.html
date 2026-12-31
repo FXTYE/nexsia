@@ -215,17 +215,35 @@
       </div>
     </div>
 
-    <div class="rating-row">
-      <div class="rating-block">
-        <div class="rating-num">4.5</div>
-        <div class="stars">★★★★½</div>
-        <div class="rating-label">Our overall score</div>
+    <div class="scorecard">
+      <div class="sc-score">
+        <div class="sc-num">4.5<span>/5</span></div>
+        <div class="sc-right">
+          <div class="sc-meter" role="img" aria-label="4.5 out of 5"><i></i><i></i><i></i><i></i><i style="--f:50%"></i></div>
+          <div class="sc-cap">Nexsia score</div>
+        </div>
       </div>
-      <div class="ext-scores">
+      <dl class="sc-subs">
+        <div><dt>AI &amp; automation</dt><dd><span class="bar"><i style="width:92%"></i></span><b>4.6</b></dd></div>
+        <div><dt>Features</dt><dd><span class="bar"><i style="width:98%"></i></span><b>4.9</b></dd></div>
+        <div><dt>Ease of use</dt><dd><span class="bar"><i style="width:82%"></i></span><b>4.1</b></dd></div>
+        <div><dt>Value</dt><dd><span class="bar"><i style="width:84%"></i></span><b>4.2</b></dd></div>
+      </dl>
+      <div class="sc-side">
+        <dl class="sc-facts">
+          <div><dt>Starting price</dt><dd>$19/agent/mo</dd></div>
+          <div><dt>Top tier</dt><dd>$115/agent/mo</dd></div>
+          <div><dt>AI Agent cost</dt><dd>~$2/resolution</dd></div>
+          <div><dt>Best for</dt><dd>Enterprise scale</dd></div>
+        </dl>
+        <a class="cta-btn" href="#" data-aff="zendesk">Try Zendesk</a>
+        <div class="cta-sub">30-day free trial · Suite plans from $19/agent/mo</div>
+      </div>
+    </div>
+    <div class="ext-scores sc-ext">
         <div class="ext-score"><b>Suite plans</b> from $19 to $115 per agent/mo</div>
         <div class="ext-score"><b>AI Agents</b> now billed per resolution, not per seat</div>
       </div>
-    </div>
 
     <div class="sentiment">
       <div class="bars">
@@ -240,10 +258,7 @@
       </div>
     </div>
 
-    <div class="cta-wrap">
-      <a class="cta-btn" href="#" data-aff="zendesk">Try Zendesk &rarr;</a>
-      <div class="cta-sub">30-day free trial · Suite plans from $19/agent/mo</div>
-    </div>
+
   </section>
 
   <section style="border-top:none;padding-top:8px">
@@ -256,11 +271,14 @@
         <h3>Where it falls short</h3>
         <ul class="pc-list cons"><li>Notoriously complex setup, a side effect of being built through multiple acquisitions</li><li>Advanced AI Agent resolutions and Copilot are billed as separate add-ons that stack quickly</li><li>Steeper learning curve than Freshdesk or Tidio for small teams just getting started</li></ul>
       </div>
-      <div class="facts"><div class="fact"><div class="k">Starting price</div><div class="v">$19/agent/mo</div></div><div class="fact"><div class="k">Top tier</div><div class="v">$115/agent/mo</div></div><div class="fact"><div class="k">AI Agent cost</div><div class="v">~$2/resolution</div></div><div class="fact"><div class="k">Best for</div><div class="v">Enterprise scale</div></div></div>
+
     </div>
 
-    <figure>
-      <img src="images/zendesk-homepage.jpg" alt="Zendesk homepage" width="1600" height="900" loading="lazy">
+    <figure class="shot-frame">
+      <div class="win">
+        <div class="chrome"><i></i><i></i><i></i><span>zendesk.com</span></div>
+        <img src="images/zendesk-homepage.jpg" alt="Zendesk homepage" width="1600" height="900" loading="lazy">
+      </div>
       <figcaption>The Zendesk homepage, captured December 2026</figcaption>
     </figure>
   </section>

@@ -142,6 +142,18 @@ For any change touching multiple pages or shared files:
 entirely from a deploy at least once before. Homepage priority `1.0`, pillar pages
 `0.9`, standard content `0.8`, utility/legal pages `0.4`.
 
+## Review scorecard and framed screenshots (added 31 Dec 2026)
+
+- Every `<tool>-review.html` hero has a `.scorecard` (styles in `shared.css`): the overall
+  score, four sub-scores, the key facts and the main affiliate button. It replaced the old
+  `.rating-row`, `.cta-wrap` and `.facts` blocks.
+- Sub-score criteria are per category (VPNs: Speed, Privacy, Ease of use, Value; hosting:
+  Performance, Support, Ease of use, Value; and so on). The four sub-scores were drafted from
+  each review's own pros, cons and cited ratings, and average to the overall score within
+  0.05. Keep that true when changing any of them.
+- Homepage screenshots on reviews sit in a `.shot-frame` browser-window frame (`shared.css`).
+- The footer promo strip is navy with an orange link (was purple).
+
 ## Launch-readiness state (audited 31 Dec 2026)
 
 - **Site address.** No custom domain yet. Canonical tags, social tags, `sitemap.xml` and

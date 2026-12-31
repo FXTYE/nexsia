@@ -215,17 +215,35 @@
       </div>
     </div>
 
-    <div class="rating-row">
-      <div class="rating-block">
-        <div class="rating-num">4.3</div>
-        <div class="stars">★★★★</div>
-        <div class="rating-label">Our overall score</div>
+    <div class="scorecard">
+      <div class="sc-score">
+        <div class="sc-num">4.3<span>/5</span></div>
+        <div class="sc-right">
+          <div class="sc-meter" role="img" aria-label="4.3 out of 5"><i></i><i></i><i></i><i></i><i style="--f:30%"></i></div>
+          <div class="sc-cap">Nexsia score</div>
+        </div>
       </div>
-      <div class="ext-scores">
+      <dl class="sc-subs">
+        <div><dt>AI &amp; automation</dt><dd><span class="bar"><i style="width:82%"></i></span><b>4.1</b></dd></div>
+        <div><dt>Features</dt><dd><span class="bar"><i style="width:82%"></i></span><b>4.1</b></dd></div>
+        <div><dt>Ease of use</dt><dd><span class="bar"><i style="width:96%"></i></span><b>4.8</b></dd></div>
+        <div><dt>Value</dt><dd><span class="bar"><i style="width:84%"></i></span><b>4.2</b></dd></div>
+      </dl>
+      <div class="sc-side">
+        <dl class="sc-facts">
+          <div><dt>Starting price</dt><dd>Free plan</dd></div>
+          <div><dt>Paid from</dt><dd>$29/mo</dd></div>
+          <div><dt>Lyro AI add-on</dt><dd>From $39/mo</dd></div>
+          <div><dt>Best for</dt><dd>Small business + budget</dd></div>
+        </dl>
+        <a class="cta-btn" href="#" data-aff="tidio">Try Tidio</a>
+        <div class="cta-sub">Free plan available · Starter from $29/mo</div>
+      </div>
+    </div>
+    <div class="ext-scores sc-ext">
         <div class="ext-score"><b>Starter</b> plan from $29/mo</div>
         <div class="ext-score"><b>Lyro AI</b> add-on from $39/mo, separate from the base plan</div>
       </div>
-    </div>
 
     <div class="sentiment">
       <div class="bars">
@@ -240,10 +258,7 @@
       </div>
     </div>
 
-    <div class="cta-wrap">
-      <a class="cta-btn" href="#" data-aff="tidio">Try Tidio &rarr;</a>
-      <div class="cta-sub">Free plan available · Starter from $29/mo</div>
-    </div>
+
   </section>
 
   <section style="border-top:none;padding-top:8px">
@@ -256,11 +271,14 @@
         <h3>Where it falls short</h3>
         <ul class="pc-list cons"><li>A steep 12x price jump from Growth ($59/mo) straight to Plus ($749/mo) with nothing in between</li><li>Lyro AI and Flows are billed as separate add-ons that can more than double your effective bill</li><li>Free and Starter plans only include 50 total Lyro conversations, not a monthly allowance</li></ul>
       </div>
-      <div class="facts"><div class="fact"><div class="k">Starting price</div><div class="v">Free plan</div></div><div class="fact"><div class="k">Paid from</div><div class="v">$29/mo</div></div><div class="fact"><div class="k">Lyro AI add-on</div><div class="v">From $39/mo</div></div><div class="fact"><div class="k">Best for</div><div class="v">Small business + budget</div></div></div>
+
     </div>
 
-    <figure>
-      <img src="images/tidio-homepage.jpg" alt="Tidio homepage" width="1600" height="900" loading="lazy">
+    <figure class="shot-frame">
+      <div class="win">
+        <div class="chrome"><i></i><i></i><i></i><span>tidio.com</span></div>
+        <img src="images/tidio-homepage.jpg" alt="Tidio homepage" width="1600" height="900" loading="lazy">
+      </div>
       <figcaption>The Tidio homepage, captured December 2026</figcaption>
     </figure>
   </section>

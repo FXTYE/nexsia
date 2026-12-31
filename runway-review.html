@@ -215,17 +215,35 @@
       </div>
     </div>
 
-    <div class="rating-row">
-      <div class="rating-block">
-        <div class="rating-num">4.4</div>
-        <div class="stars">★★★★☆</div>
-        <div class="rating-label">Our overall score</div>
+    <div class="scorecard">
+      <div class="sc-score">
+        <div class="sc-num">4.4<span>/5</span></div>
+        <div class="sc-right">
+          <div class="sc-meter" role="img" aria-label="4.4 out of 5"><i></i><i></i><i></i><i></i><i style="--f:40%"></i></div>
+          <div class="sc-cap">Nexsia score</div>
+        </div>
       </div>
-      <div class="ext-scores">
+      <dl class="sc-subs">
+        <div><dt>Output quality</dt><dd><span class="bar"><i style="width:90%"></i></span><b>4.5</b></dd></div>
+        <div><dt>Creative control</dt><dd><span class="bar"><i style="width:96%"></i></span><b>4.8</b></dd></div>
+        <div><dt>Ease of use</dt><dd><span class="bar"><i style="width:80%"></i></span><b>4.0</b></dd></div>
+        <div><dt>Value</dt><dd><span class="bar"><i style="width:84%"></i></span><b>4.2</b></dd></div>
+      </dl>
+      <div class="sc-side">
+        <dl class="sc-facts">
+          <div><dt>Starting price</dt><dd>Free (125 credits)</dd></div>
+          <div><dt>Paid from</dt><dd>$12/mo</dd></div>
+          <div><dt>Free plan</dt><dd>One-time</dd></div>
+          <div><dt>Best for</dt><dd>Pro editing workflows</dd></div>
+        </dl>
+        <a class="cta-btn" href="#" data-aff="runway">Try Runway free</a>
+        <div class="cta-sub">125 one-time free credits · Paid plans from $12/mo</div>
+      </div>
+    </div>
+    <div class="ext-scores sc-ext">
         <div class="ext-score"><b>Gen-4.5</b> · current model generation</div>
         <div class="ext-score">Used in professional film &amp; ad production workflows</div>
       </div>
-    </div>
 
     <div class="sentiment">
       <div class="bars">
@@ -240,10 +258,7 @@
       </div>
     </div>
 
-    <div class="cta-wrap">
-      <a class="cta-btn" href="#" data-aff="runway">Try Runway free →</a>
-      <div class="cta-sub">125 one-time free credits · Paid plans from $12/mo</div>
-    </div>
+
   </section>
 
   <section style="border-top:none;padding-top:8px">
@@ -264,16 +279,14 @@
           <li>Steeper learning curve than prompt-only competitors if you want to use the editing tools</li>
         </ul>
       </div>
-      <div class="facts">
-        <div class="fact"><div class="k">Starting price</div><div class="v">Free (125 credits)</div></div>
-        <div class="fact"><div class="k">Paid from</div><div class="v">$12/mo</div></div>
-        <div class="fact"><div class="k">Free plan</div><div class="v">One-time</div></div>
-        <div class="fact"><div class="k">Best for</div><div class="v">Pro editing workflows</div></div>
-      </div>
+
     </div>
 
-    <figure>
-      <img src="images/runway-homepage.jpg" alt="Runway homepage" width="1600" height="900" loading="lazy">
+    <figure class="shot-frame">
+      <div class="win">
+        <div class="chrome"><i></i><i></i><i></i><span>runway.com</span></div>
+        <img src="images/runway-homepage.jpg" alt="Runway homepage" width="1600" height="900" loading="lazy">
+      </div>
       <figcaption>The Runway homepage, captured December 2026</figcaption>
     </figure>
   </section>
