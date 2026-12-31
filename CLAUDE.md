@@ -155,6 +155,11 @@ entirely from a deploy at least once before. Homepage priority `1.0`, pillar pag
   the header on any page that has `a[data-aff]` buttons. Styles are in `shared.css`.
 - **Unsourced quotes.** 79 quoted user reviews carry `<!-- TODO: link source -->` inside the
   `<cite>`. Each still needs a real source link, or the quote removed.
+- **Homepage screenshots.** Sliders and review frames use `images/<tool>-homepage.jpg`
+  (1600x900 captures of each tool's public homepage, Dec 2026). Six sites refused the capture
+  with a bot check (Bluehost, Cloudways, Kit, ManyChat, Sora, GoHighLevel), so their sliders
+  and review frames are still hidden; add a file with that name to bring them back. Vidyo.ai
+  now redirects to quso.ai, so its page needs a content decision.
 - **Still open:** real affiliate URLs (all `"#"`), official logo files for the 7 customer-support
-  tools (currently stand-in SVGs), real app screenshots, a Google Analytics ID plus cookie
+  tools (currently stand-in SVGs), the six missing homepage screenshots, a Google Analytics ID plus cookie
   notice, and a price/date refresh (pages say Aug/Sept 2026).
