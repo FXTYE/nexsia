@@ -20,10 +20,11 @@ several conventions below aren't obvious from the file structure alone.
   CSS (hero sections, comparison tables, pricing cards, etc.) stays inline in each
   page's own `<style>` block. If something looks like site chrome, it belongs in
   `shared.css`, not inline.
-- **Deploy = zip and re-upload.** There's no CI/CD. To ship changes, the whole
-  directory gets zipped and manually re-uploaded to Cloudflare Pages. If a page
-  looks broken on the live site but correct in the repo, the most likely explanation
-  is a stale deploy, not a code bug — confirm the repo state before chasing ghosts.
+- **Deploy = push to the main line.** `.github/workflows/deploy.yml` publishes the site to the
+  `nexsia` Cloudflare Pages project every time `claude/new-session-s7e7et` is updated (set up
+  31 Dec 2026; it replaced the old zip-and-upload routine). Work on another branch is not
+  live until it is merged into that branch. `CLAUDE.md` and `.github/` are left out of the
+  published site. If the live site looks stale, check the workflow run before the code.
 
 ## Content structure
 
