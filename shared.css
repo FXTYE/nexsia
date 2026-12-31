@@ -9,8 +9,12 @@
    ============================================================ */
 
 /* Hard safety net: nothing on the page (mega-menu, wide tables, etc.)
-   should ever be able to push the whole site into horizontal scroll. */
-html,body{overflow-x:hidden}
+   should ever be able to push the whole site into horizontal scroll.
+   Use "clip", not "hidden": overflow-x:hidden on html AND body turns the body into its own
+   scroll box, which silently stops every position:sticky element (the header and the
+   section bar) from following the scroll. That broke the whole site on 31 Dec 2026. */
+html{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
 
 .topbar{background:var(--ink);color:#fff;position:sticky;top:0;z-index:30}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}

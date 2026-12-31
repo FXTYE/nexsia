@@ -156,6 +156,10 @@ entirely from a deploy at least once before. Homepage priority `1.0`, pillar pag
   from the two review pages, so after changing a review's sub-scores, rebuild the strips.
   Sub-scores were checked against each comparison page's own category winners; keep them
   consistent (e.g. don't score a tool lower on Speed than a rival the page says it beats).
+- Never put `overflow-x:hidden` (or any `overflow` other than `clip`) on `body`: it stops the
+  sticky header and the sticky section bar from following the scroll on every page. The
+  sideways-scroll safety net in `shared.css` uses `overflow-x:clip` for that reason. After any
+  change to `shared.css`, scroll a page and check both bars still stick.
 - New class names must not reuse `.win`, `.bar`, `.rev` or `.nm`: pages already style those.
 - Homepage screenshots on reviews sit in a `.shot-frame` browser-window frame (`shared.css`).
 - The footer promo strip is navy with an orange link (was purple).
